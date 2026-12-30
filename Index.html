@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P134 英打快手 | 夢幻天空島魔法版</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        display: ['"Quicksand"', '"Noto Sans TC"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* 1. 晴朗夢幻天空島漸層背景 (Celestia Sky Theme) */
+        body {
+            background: linear-gradient(180deg, #4A90D9 0%, #6EB5FF 36%, #B4DAFF 68%, #D8EEFF 86%, #FFF4E0 100%);
+            background-attachment: fixed;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+
+        /* 透亮白底淡金邊框毛玻璃卡片 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 10px 32px rgba(42, 82, 138, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        }
+
+        .glass-overlay {
+            background: rgba(216, 238, 255, 0.58);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* 金色發光按鈕 */
+        .glow-btn {
+            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #D97706 100%);
+            color: #3B2305;
+            border: 1.5px solid rgba(255, 251, 235, 0.95);
+            box-shadow: 0 6px 22px rgba(217, 119, 6, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+            transition: all 0.2s ease;
+        }
+        .glow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(217, 119, 6, 0.48), inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+        .glow-btn:active {
+            transform: translateY(0);
+        }
+
+        /* 難度切換按鈕選中狀態 */
+        .mode-active {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FCD34D 100%);
+            color: #451A03;
+            border-color: #D97706;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+        }
+
+        /* 螢幕微震動動畫 */
+        @keyframes shakeScreen {
+            0%, 100% { transform: translate(0, 0); }
+            15% { transform: translate(-7px, 2px); }
+            30% { transform: translate(7px, -2px); }
+            45% { transform: translate(-5px, -2px); }
+            60% { transform: translate(5px, 2px); }
+            75% { transform: translate(-3px, 1px); }
+        }
+        .shake {
+            animation: shakeScreen 0.35s ease-in-out;
+        }
+
+        /* 柔和浮動光暈 */
+        @keyframes floatGlow {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.04); }
+        }
+        .float-glow {
+            animation: floatGlow 7s ease-in-out infinite;
+        }
+
+        /* MP 魔力集滿發光閃爍提示 */
+        @keyframes mpReadyPulse {
+            0%, 100% {
+                box-shadow: 0 0 12px rgba(244, 114, 182, 0.55), 0 0 24px rgba(167, 139, 250, 0.45);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 22px rgba(251, 191, 36, 0.9), 0 0 36px rgba(244, 114, 182, 0.75);
+                transform: scale(1.03);
+            }
+        }
+        .mp-ready {
+            animation: mpReadyPulse 0.9s ease-in-out infinite;
+            border-color: rgba(245, 158, 11, 0.95) !important;
+        }
+
+        /* 基地被攻破警示紅框閃爍 */
+        @keyframes breachBorderPulse {
+            0%, 100% { border-color: rgba(225, 29, 72, 0.85); box-shadow: 0 0 24px rgba(225, 29, 72, 0.45); }
+            50% { border-color: rgba(251, 113, 133, 1); box-shadow: 0 0 42px rgba(225, 29, 72, 0.75); }
+        }
+        .breached-frame {
+            animation: breachBorderPulse 0.75s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-amber-200/60">
+
+    <!-- 背景太陽光暈裝飾 -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[360px] rounded-full bg-amber-100/55 blur-3xl float-glow"></div>
+        <div class="absolute top-1/4 -left-24 w-[380px] h-[380px] rounded-full bg-sky-200/45 blur-3xl float-glow" style="animation-delay: 2.2s;"></div>
+        <div class="absolute bottom-0 right-1/4 w-[460px] h-[260px] rounded-full bg-amber-100/60 blur-3xl float-glow" style="animation-delay: 4s;"></div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 py-4 sm:py-6 flex flex-col gap-4">
+
+        <!-- =========================================
+             1. 頂部標題列、重新開始與靜音開關
+        ========================================== -->
+        <header class="glass-card rounded-3xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-200 via-yellow-100 to-sky-200 border border-amber-400/50 flex items-center justify-center shadow-md text-2xl">
+                    ✨
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-400/60 text-amber-800 text-[11px] font-bold tracking-wider">
+                            P134
+                        </span>
+                        <h1 class="text-lg sm:text-2xl font-black tracking-tight text-slate-800">
+                            英打快手 <span class="font-display font-bold text-amber-700 text-sm sm:text-base">| 夢幻天空島魔法版</span>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右上角控制按鈕：重新開始與靜音開關 -->
+            <div class="flex items-center gap-2">
+                <button id="restart-top-btn" type="button" class="px-4 py-2 rounded-2xl bg-white/80 hover:bg-amber-50 border border-amber-400/50 text-xs sm:text-sm font-bold text-slate-700 transition-all flex items-center gap-1.5 shadow-sm">
+                    <span>🔄</span>
+                    <span>重新開始</span>
+                </button>
+                <button id="sound-toggle" type="button" class="px-4 py-2 rounded-2xl bg-white/80 hover:bg-amber-50 border border-amber-400/50 text-xs sm:text-sm font-bold text-slate-700 transition-all flex items-center gap-1.5 shadow-sm">
+                    <span id="sound-icon">🔔</span>
+                    <span id="sound-label">音效：開</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- =========================================
+             2. 頂部即時狀態儀表板 (HUD)
+        ========================================== -->
+        <section class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 sm:gap-3">
+            <div class="glass-card rounded-2xl p-3 text-center">
+                <div class="text-[11px] font-bold text-slate-500 mb-0.5">分數</div>
+                <div id="stat-score" class="font-display text-2xl font-bold text-slate-800">0</div>
+            </div>
+            <div class="glass-card rounded-2xl p-3 text-center">
+                <div class="text-[11px] font-bold text-slate-500 mb-0.5">難度</div>
+                <div id="stat-level" class="text-sm sm:text-base font-black text-amber-700 pt-1 truncate">Lv.1 新手</div>
+            </div>
+            <div class="glass-card rounded-2xl p-3 text-center">
+                <div class="text-[11px] font-bold text-slate-500 mb-0.5">Combo 連擊</div>
+                <div id="stat-combo" class="font-display text-2xl font-bold text-pink-600">x0</div>
+            </div>
+            <div class="glass-card rounded-2xl p-3 text-center">
+                <div class="text-[11px] font-bold text-slate-500 mb-0.5">掉落</div>
+                <div class="font-display text-2xl font-bold text-rose-600">
+                    <span id="stat-missed">0</span><span class="text-xs font-normal text-slate-400"> / 10</span>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-3 text-center">
+                <div class="text-[11px] font-bold text-slate-500 mb-0.5">最高分</div>
+                <div id="stat-best" class="font-display text-2xl font-bold text-sky-700">0</div>
+            </div>
+            <!-- MP 魔力條 (0% ~ 100%) -->
+            <div id="mp-card" class="col-span-2 sm:col-span-1 glass-card rounded-2xl p-3 text-center flex flex-col justify-center transition-all">
+                <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                    <span class="text-purple-700">MP 魔力</span>
+                    <span id="stat-mp" class="font-display text-purple-700">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200/90 rounded-full overflow-hidden border border-purple-200/80">
+                    <div id="mp-bar" class="h-full bg-gradient-to-r from-sky-400 via-purple-400 to-pink-400 transition-all duration-200" style="width: 0%"></div>
+                </div>
+                <div id="mp-hint" class="text-[10px] font-bold text-amber-700 mt-1 hidden">按空白鍵放大招！</div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             3. 主遊戲 Canvas 區域
+        ========================================== -->
+        <section id="game-wrapper" class="relative glass-card rounded-3xl overflow-hidden border-2 border-amber-300/60 shadow-2xl">
+            <canvas id="game-canvas" class="block w-full h-[470px] sm:h-[530px]"></canvas>
+
+            <!-- 基地失守時的紅光閃爍遮罩 -->
+            <div id="danger-flash" class="hidden pointer-events-none absolute inset-0 bg-rose-500/30 z-10 transition-opacity duration-300"></div>
+
+            <!-- 施放大招時的彩虹星光閃光遮罩 -->
+            <div id="ultimate-flash" class="hidden pointer-events-none absolute inset-0 bg-gradient-to-br from-pink-200/50 via-amber-100/55 to-sky-200/50 z-10 transition-opacity duration-300"></div>
+
+            <!-- 升級閃耀提示徽章 -->
+            <div id="levelup-banner" class="hidden pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-300/95 to-yellow-200/95 border border-amber-500/60 text-amber-950 font-black text-xs sm:text-sm shadow-lg z-10">
+                ✨ 升級！星光加速中 ✨
+            </div>
+
+            <!-- 極簡「選擇模式」開始畫面覆蓋層 (#start-overlay) -->
+            <div id="start-overlay" class="absolute inset-0 glass-overlay flex flex-col items-center justify-center p-6 text-center z-20">
+                <div class="glass-card rounded-3xl px-8 py-8 sm:px-12 sm:py-9 max-w-md w-full flex flex-col items-center">
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-wide mb-6">
+                        選擇模式
+                    </h2>
+
+                    <!-- 雙難度切換按鈕 -->
+                    <div class="flex flex-wrap justify-center gap-3 mb-7 w-full">
+                        <button id="mode-beginner" type="button" data-mode="beginner" class="mode-btn mode-active flex-1 min-w-[130px] px-5 py-3 rounded-2xl border border-amber-400/50 text-sm font-bold transition-all">
+                            新手模式
+                        </button>
+                        <button id="mode-advanced" type="button" data-mode="advanced" class="mode-btn flex-1 min-w-[130px] px-5 py-3 rounded-2xl border border-amber-400/50 bg-white/80 hover:bg-white text-slate-700 text-sm font-bold transition-all">
+                            進階模式
+                        </button>
+                    </div>
+
+                    <!-- 開始遊戲按鈕 -->
+                    <button id="start-btn" type="button" class="glow-btn w-full sm:w-auto px-12 py-3.5 rounded-full text-lg font-black tracking-wide">
+                        開始遊戲
+                    </button>
+                </div>
+            </div>
+
+            <!-- 遊戲結束「基地已被攻破」結算彈窗 -->
+            <div id="gameover-overlay" class="hidden absolute inset-0 glass-overlay flex items-center justify-center p-5 z-30">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full text-center border-2 border-rose-400/80 shadow-2xl">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-rose-600 text-white text-xs font-black tracking-widest mb-2 shadow">
+                        GAME OVER
+                    </span>
+                    <h2 class="text-3xl font-black text-rose-700 tracking-tight mb-1">
+                        基地已被攻破
+                    </h2>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 mb-2">
+                        防線已失守，請重新守護天空島！
+                    </p>
+                    <p id="new-best-tag" class="hidden inline-block px-3 py-0.5 rounded-full bg-amber-100 border border-amber-400 text-amber-800 text-xs font-bold mt-1 mb-2">
+                        🎉 刷新最高分紀錄！
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-5">
+                        <div class="bg-white/80 rounded-2xl p-2.5 border border-amber-200">
+                            <div class="text-[11px] font-bold text-slate-500 mb-0.5">分數</div>
+                            <div id="end-score" class="font-display text-2xl font-bold text-slate-800">0</div>
+                        </div>
+                        <div class="bg-white/80 rounded-2xl p-2.5 border border-amber-200">
+                            <div class="text-[11px] font-bold text-slate-500 mb-0.5">消滅數量</div>
+                            <div id="end-destroyed" class="font-display text-2xl font-bold text-emerald-700">0</div>
+                        </div>
+                        <div class="bg-white/80 rounded-2xl p-2.5 border border-amber-200">
+                            <div class="text-[11px] font-bold text-slate-500 mb-0.5">最高連擊</div>
+                            <div id="end-max-combo" class="font-display text-2xl font-bold text-pink-600">0</div>
+                        </div>
+                        <div class="bg-white/80 rounded-2xl p-2.5 border border-rose-200">
+                            <div class="text-[11px] font-bold text-slate-500 mb-0.5">掉落數量</div>
+                            <div class="font-display text-xl font-bold text-rose-600 pt-0.5"><span id="end-missed">10</span> / 10</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button id="replay-btn" type="button" class="glow-btn flex-1 py-3 rounded-full text-base font-black">
+                            再玩一次
+                        </button>
+                        <button id="switch-mode-btn" type="button" class="flex-1 py-3 rounded-full bg-white/85 hover:bg-white border border-amber-400/60 text-slate-700 text-base font-bold transition-colors">
+                            切換模式
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- =========================================
+         JavaScript 主程式 (零語法錯誤、完整閉合)
+    ========================================== -->
+    <script>
+        /**
+         * 1. 常數與夢幻魔法光球配色
+         */
+        const STORAGE_KEY = 'p134_dreamy_sky_best_score';
+        const MAX_MISSED = 10;
+        const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+        // 晶瑩魔法光球配色（玫瑰金、薰衣草紫、極光藍、薄荷綠、香檳金、櫻花粉）
+        const ORB_PALETTES = [
+            { name: '玫瑰金',   fill: '#fda4af', glow: 'rgba(253, 164, 175, 0.8)', rim: '#fff1f2', text: '#881337' },
+            { name: '薰衣草紫', fill: '#c4b5fd', glow: 'rgba(196, 181, 253, 0.8)', rim: '#f5f3ff', text: '#4c1d95' },
+            { name: '極光藍',   fill: '#7dd3fc', glow: 'rgba(125, 211, 252, 0.8)', rim: '#f0f9ff', text: '#0c4a6e' },
+            { name: '薄荷綠',   fill: '#6ee7b7', glow: 'rgba(110, 231, 183, 0.8)', rim: '#ecfdf5', text: '#064e3b' },
+            { name: '香檳金',   fill: '#fde68a', glow: 'rgba(253, 230, 138, 0.85)', rim: '#fffbeb', text: '#78350f' },
+            { name: '櫻花粉',   fill: '#f9a8d4', glow: 'rgba(249, 168, 212, 0.8)', rim: '#fdf2f8', text: '#831843' }
+        ];
+
+        // Combo 連擊讚美飄字
+        const COMBO_WORDS = ['Magic!', 'Sparkle!', 'Starlight!', 'Brilliant!'];
+
+        /**
+         * 2. Web Audio API 合成音效引擎（無外部音檔）
+         */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        // 八音盒清脆擊中音效（隨連擊提升音高）
+        function playMagicHitSound(comboCount) {
+            if (!soundEnabled) return;
+            const ctxA = ensureAudio();
+            if (!ctxA) return;
+            const now = ctxA.currentTime;
+            const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+            const base = scale[comboCount % scale.length];
+
+            [base, base * 1.5].forEach((freq, idx) => {
+                const osc = ctxA.createOscillator();
+                const gain = ctxA.createGain();
+                osc.type = 'sine';
+                const t = now + idx * 0.025;
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.001, t);
+                gain.gain.linearRampToValueAtTime(idx === 0 ? 0.13 : 0.06, t + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+                osc.connect(gain);
+                gain.connect(ctxA.destination);
+                osc.start(t);
+                osc.stop(t + 0.36);
+            });
+        }
+
+        // 升級星光音效
+        function playLevelUpSound() {
+            if (!soundEnabled) return;
+            const ctxA = ensureAudio();
+            if (!ctxA) return;
+            const now = ctxA.currentTime;
+            [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+                const osc = ctxA.createOscillator();
+                const gain = ctxA.createGain();
+                osc.type = 'triangle';
+                const t = now + i * 0.055;
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.08, t);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+                osc.connect(gain);
+                gain.connect(ctxA.destination);
+                osc.start(t);
+                osc.stop(t + 0.42);
+            });
+        }
+
+        // 彩虹星光清場大招音效
+        function playUltimateSound() {
+            if (!soundEnabled) return;
+            const ctxA = ensureAudio();
+            if (!ctxA) return;
+            const now = ctxA.currentTime;
+            const chord = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+            chord.forEach((freq, i) => {
+                const osc = ctxA.createOscillator();
+                const gain = ctxA.createGain();
+                osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+                const t = now + i * 0.045;
+                osc.frequency.setValueAtTime(freq, t);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.04, t + 0.55);
+                gain.gain.setValueAtTime(0.001, t);
+                gain.gain.linearRampToValueAtTime(0.11, t + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
+                osc.connect(gain);
+                gain.connect(ctxA.destination);
+                osc.start(t);
+                osc.stop(t + 0.7);
+            });
+        }
+
+        // 字母掉落柔和低音
+        function playMissSound() {
+            if (!soundEnabled) return;
+            const ctxA = ensureAudio();
+            if (!ctxA) return;
+            const now = ctxA.currentTime;
+            const osc = ctxA.createOscillator();
+            const gain = ctxA.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(115, now + 0.24);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.connect(gain);
+            gain.connect(ctxA.destination);
+            osc.start(now);
+            osc.stop(now + 0.3);
+        }
+
+        // 打錯按鍵提示音
+        function playWrongKeySound() {
+            if (!soundEnabled) return;
+            const ctxA = ensureAudio();
+            if (!ctxA) return;
+            const now = ctxA.currentTime;
+            const osc = ctxA.createOscillator();
+            const gain = ctxA.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(175, now);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.connect(gain);
+            gain.connect(ctxA.destination);
+            osc.start(now);
+            osc.stop(now + 0.09);
+        }
+
+        // 防線破裂低沉警示音（基地已被攻破演出）
+        function playBreachSound() {
+            if (!soundEnabled) return;
+            const ctxA = ensureAudio();
+            if (!ctxA) return;
+            const now = ctxA.currentTime;
+            [185, 138.59, 92.5].forEach((freq, idx) => {
+                const osc = ctxA.createOscillator();
+                const gain = ctxA.createGain();
+                osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+                const t = now + idx * 0.12;
+                osc.frequency.setValueAtTime(freq, t);
+                osc.frequency.exponentialRampToValueAtTime(freq * 0.55, t + 0.45);
+                gain.gain.setValueAtTime(0.001, t);
+                gain.gain.linearRampToValueAtTime(0.11, t + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+                osc.connect(gain);
+                gain.connect(ctxA.destination);
+                osc.start(t);
+                osc.stop(t + 0.55);
+            });
+        }
+
+        /**
+         * 3. Canvas 與高解析度 Retina 初始化
+         */
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        const gameWrapper = document.getElementById('game-wrapper');
+        const dangerFlash = document.getElementById('danger-flash');
+        const ultimateFlash = document.getElementById('ultimate-flash');
+
+        let width = 800;
+        let height = 500;
+        let dpr = 1;
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            width = rect.width || 800;
+            height = rect.height || 500;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            initBackground();
+        }
+
+        /**
+         * 4. 天空島背景裝飾 (浮空神廟、斜射太陽光束、白雲、金色光點與蒲公英)
+         */
+        let bgMotes = [];
+        let bgClouds = [];
+
+        function initBackground() {
+            bgMotes = [];
+            for (let i = 0; i < 42; i++) {
+                bgMotes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * (height - 70),
+                    r: 1.5 + Math.random() * 2.8,
+                    vx: 10 + Math.random() * 18,
+                    vy: -6 + Math.random() * 12,
+                    phase: Math.random() * Math.PI * 2,
+                    kind: i % 4 === 0 ? 'dandelion' : 'gold'
+                });
+            }
+            bgClouds = [
+                { x: width * 0.12, y: height * 0.24, s: 1.15, spd: 0.2,  alpha: 0.78 },
+                { x: width * 0.72, y: height * 0.18, s: 0.95, spd: 0.14, alpha: 0.72 },
+                { x: width * 0.42, y: height * 0.36, s: 1.35, spd: 0.11, alpha: 0.65 },
+                { x: width * 0.88, y: height * 0.46, s: 0.85, spd: 0.17, alpha: 0.58 }
+            ];
+        }
+
+        function drawCelestiaSky() {
+            // 清透蔚藍到柔白淡金的漸層天空
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+            skyGrad.addColorStop(0, '#4A90D9');
+            skyGrad.addColorStop(0.38, '#6EB5FF');
+            skyGrad.addColorStop(0.72, '#D8EEFF');
+            skyGrad.addColorStop(1, '#FFF4E0');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, width, height);
+
+            // 柔和太陽光暈與斜射光束
+            const sunX = width * 0.78;
+            const sunY = height * 0.16;
+            const sunGrad = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 210);
+            sunGrad.addColorStop(0, 'rgba(255, 253, 240, 0.95)');
+            sunGrad.addColorStop(0.2, 'rgba(255, 242, 194, 0.55)');
+            sunGrad.addColorStop(0.55, 'rgba(255, 244, 224, 0.16)');
+            sunGrad.addColorStop(1, 'rgba(255, 244, 224, 0)');
+            ctx.fillStyle = sunGrad;
+            ctx.beginPath();
+            ctx.arc(sunX, sunY, 210, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 柔和斜射光束
+            ctx.save();
+            ctx.globalAlpha = 0.14;
+            ctx.fillStyle = '#FFFBEB';
+            for (let i = 0; i < 3; i++) {
+                const bx = sunX - i * 95;
+                ctx.beginPath();
+                ctx.moveTo(bx - 16, 0);
+                ctx.lineTo(bx + 26, 0);
+                ctx.lineTo(bx - 190, height);
+                ctx.lineTo(bx - 260, height);
+                ctx.closePath();
+                ctx.fill();
+            }
+            ctx.restore();
+
+            // 遠方浮空神廟剪影 (Celestia)
+            const ix = width * 0.24;
+            const iy = height * 0.22;
+            ctx.save();
+            ctx.translate(ix, iy);
+            ctx.globalAlpha = 0.28;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.moveTo(-58, 0);
+            ctx.lineTo(58, 0);
+            ctx.lineTo(36, 18);
+            ctx.lineTo(8, 34);
+            ctx.lineTo(-28, 22);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillRect(-30, -18, 10, 18);
+            ctx.fillRect(-10, -34, 20, 34);
+            ctx.beginPath();
+            ctx.moveTo(-12, -34);
+            ctx.lineTo(0, -56);
+            ctx.lineTo(12, -34);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillRect(18, -22, 9, 22);
+            ctx.beginPath();
+            ctx.arc(-74, 6, 5, 0, Math.PI * 2);
+            ctx.arc(70, -6, 6, 0, Math.PI * 2);
+            ctx.arc(54, 18, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        /**
+         * 5. 遊戲狀態與角色狀態機
+         */
+        let selectedMode = 'beginner'; // 'beginner' | 'advanced'
+        let isRunning = false;
+        let isBreached = false;
+        let score = 0;
+        let destroyedCount = 0;
+        let level = 1;
+        let combo = 0;
+        let maxCombo = 0;
+        let missed = 0;
+        let mp = 0;                    // 魔力值 0 ~ 100
+        let spawnTimer = 0;
+        let lastTime = 0;
+        let circleAngle = 0;
+        let circlePulse = 0;
+        let animTime = 0;
+        let rafId = null;              // 控制 requestAnimationFrame 避免重複疊加
+
+        // 白貓藍眼魔法師狀態機
+        const mage = {
+            state: 'idle',             // 'idle' | 'cast' | 'shock' | 'defeat' | 'ultimate'
+            stateTimer: 0,
+            targetAngle: -Math.PI / 2,
+            blinkTimer: 2.5,
+            isBlinking: false
+        };
+
+        let fallingOrbs = [];
+        let landedClouds = [];
+        let beams = [];
+        let particles = [];
+        let shockwaves = [];
+        let starbursts = [];
+        let wandRings = [];
+        let floatingTexts = [];
+
+        // DOM 元素參照
+        const statScore = document.getElementById('stat-score');
+        const statLevel = document.getElementById('stat-level');
+        const statCombo = document.getElementById('stat-combo');
+        const statMissed = document.getElementById('stat-missed');
+        const statBest = document.getElementById('stat-best');
+        const statMp = document.getElementById('stat-mp');
+        const mpBar = document.getElementById('mp-bar');
+        const mpCard = document.getElementById('mp-card');
+        const mpHint = document.getElementById('mp-hint');
+        const startOverlay = document.getElementById('start-overlay');
+        const gameoverOverlay = document.getElementById('gameover-overlay');
+        const levelupBanner = document.getElementById('levelup-banner');
+
+        function getModeLabel() {
+            return selectedMode === 'beginner' ? '新手' : '進階';
+        }
+
+        function getBestScore() {
+            try {
+                const val = Number(localStorage.getItem(STORAGE_KEY));
+                return Number.isFinite(val) ? val : 0;
+            } catch (err) {
+                return 0;
+            }
+        }
+        function setBestScore(val) {
+            try {
+                localStorage.setItem(STORAGE_KEY, String(val));
+            } catch (err) {
+                // 忽略無痕或 sandbox 限制
+            }
+            statBest.textContent = val;
+        }
+
+        function updateHUD() {
+            statScore.textContent = score;
+            statLevel.textContent = `Lv.${level} ${getModeLabel()}`;
+            statCombo.textContent = `x${combo}`;
+            statMissed.textContent = missed;
+            statBest.textContent = getBestScore();
+
+            const clampedMp = Math.max(0, Math.min(100, mp));
+            statMp.textContent = `${clampedMp}%`;
+            mpBar.style.width = `${clampedMp}%`;
+            const isFull = clampedMp >= 100 && isRunning;
+            mpCard.classList.toggle('mp-ready', isFull);
+            mpHint.classList.toggle('hidden', !isFull);
+        }
+
+        /**
+         * 6. 產生魔法光球與特效粒子
+         */
+        function spawnOrb() {
+            const char = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+            const palette = ORB_PALETTES[Math.floor(Math.random() * ORB_PALETTES.length)];
+            const r = 25;
+            const x = r + 28 + Math.random() * Math.max(40, width - (r + 28) * 2);
+            const baseSpd = selectedMode === 'beginner' ? 46 : 74;
+            const speed = baseSpd + (level - 1) * (selectedMode === 'beginner' ? 10 : 14) + Math.random() * 14;
+
+            fallingOrbs.push({
+                char,
+                x,
+                y: -r - 12,
+                r,
+                speed,
+                palette,
+                wobble: Math.random() * Math.PI * 2,
+                trailTimer: 0
+            });
+        }
+
+        function spawnMagicBurst(x, y, palette) {
+            // 雙層擴散魔法光環
+            shockwaves.push({
+                x,
+                y,
+                r: 12,
+                maxR: 96,
+                color: palette.fill,
+                life: 1
+            });
+            shockwaves.push({
+                x,
+                y,
+                r: 6,
+                maxR: 62,
+                color: '#ffffff',
+                life: 0.9
+            });
+
+            // 閃爍十字星芒 (Starburst)
+            starbursts.push({
+                x,
+                y,
+                size: 32,
+                color: palette.fill,
+                life: 1
+            });
+
+            // 旋轉四角星 / 愛心 / 光塵爆裂粒子
+            for (let i = 0; i < 24; i++) {
+                const angle = (Math.PI * 2 * i) / 24 + Math.random() * 0.28;
+                const spd = 75 + Math.random() * 165;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * spd,
+                    vy: Math.sin(angle) * spd - 35,
+                    size: 4 + Math.random() * 5.5,
+                    color: i % 3 === 0 ? '#ffffff' : (i % 5 === 0 ? '#fef08a' : palette.fill),
+                    life: 1,
+                    decay: 1.15 + Math.random() * 0.75,
+                    kind: i % 4 === 0 ? 'heart' : 'star'
+                });
+            }
+        }
+
+        // 魔杖尖端瞬間爆發金色/淡藍星光施法陣
+        function spawnWandCastEffect(x, y, color) {
+            wandRings.push({
+                x,
+                y,
+                r: 10,
+                maxR: 46,
+                angle: Math.random() * Math.PI,
+                color: color || '#7dd3fc',
+                life: 1
+            });
+            for (let i = 0; i < 8; i++) {
+                const a = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
+                const spd = 35 + Math.random() * 55;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(a) * spd,
+                    vy: Math.sin(a) * spd - 15,
+                    size: 3 + Math.random() * 2.5,
+                    color: i % 2 === 0 ? '#fef08a' : '#bae6fd',
+                    life: 0.7,
+                    decay: 2.2,
+                    kind: 'star'
+                });
+            }
+        }
+
+        // 按到無效 A-Z 鍵時的輕微白貓耳尖小火花回饋
+        function spawnEarSpark(x, y) {
+            for (let i = 0; i < 5; i++) {
+                const a = -Math.PI + Math.random() * Math.PI;
+                const spd = 28 + Math.random() * 35;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(a) * spd,
+                    vy: Math.sin(a) * spd - 18,
+                    size: 2.5 + Math.random() * 2,
+                    color: i % 2 === 0 ? '#bae6fd' : '#fde68a',
+                    life: 0.55,
+                    decay: 2.6,
+                    kind: 'star'
+                });
+            }
+        }
+
+        function spawnFloatingText(x, y, text, color) {
+            floatingTexts.push({
+                x,
+                y,
+                text,
+                color,
+                life: 1,
+                vy: -48
+            });
+        }
+
+        /**
+         * 7. 基礎形狀繪製 (星星、愛心、魔法陣、光球)
+         */
+        function drawStarShape(x, y, size, color, alpha = 1) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.translate(x, y);
+            ctx.beginPath();
+            for (let i = 0; i < 4; i++) {
+                ctx.lineTo(0, -size);
+                ctx.quadraticCurveTo(0, 0, size, 0);
+                ctx.rotate(Math.PI / 2);
+            }
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawHeartShape(x, y, size, color, alpha = 1) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.translate(x, y);
+            ctx.beginPath();
+            ctx.moveTo(0, size * 0.35);
+            ctx.bezierCurveTo(-size, -size * 0.3, -size * 0.6, -size * 1.1, 0, -size * 0.35);
+            ctx.bezierCurveTo(size * 0.6, -size * 1.1, size, -size * 0.3, 0, size * 0.35);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawMagicCircle(cx, cy, radius, angle) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            const scale = 1 + circlePulse * 0.22;
+            ctx.scale(scale, scale);
+            ctx.rotate(angle);
+
+            const ringColor = isBreached ? '#e11d48' : '#F59E0B';
+            ctx.strokeStyle = ringColor;
+            ctx.shadowColor = ringColor;
+            ctx.shadowBlur = 14 + circlePulse * 18;
+            ctx.lineWidth = 2.4;
+            ctx.globalAlpha = 0.9;
+
+            ctx.beginPath();
+            ctx.arc(0, 0, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * 0.72, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // 內接六芒星
+            for (let t = 0; t < 2; t++) {
+                ctx.beginPath();
+                for (let i = 0; i < 3; i++) {
+                    const a = (i * Math.PI * 2) / 3 + (t * Math.PI) / 3;
+                    const px = Math.cos(a) * (radius * 0.88);
+                    const py = Math.sin(a) * (radius * 0.88);
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function drawOrb(orb) {
+            const x = orb.x + Math.sin(orb.wobble) * 7;
+            const y = orb.y;
+
+            ctx.save();
+            ctx.shadowColor = orb.palette.glow;
+            ctx.shadowBlur = 18;
+            ctx.fillStyle = orb.palette.fill;
+            ctx.globalAlpha = 0.95;
+            ctx.beginPath();
+            ctx.arc(x, y, orb.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 晶瑩邊框與反光
+            ctx.shadowBlur = 0;
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = orb.palette.rim;
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+            ctx.beginPath();
+            ctx.ellipse(x - orb.r * 0.34, y - orb.r * 0.32, orb.r * 0.24, orb.r * 0.13, -0.55, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 字母
+            ctx.fillStyle = orb.palette.text;
+            ctx.font = '700 22px "Quicksand", "Noto Sans TC", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(orb.char, x, y + 1);
+            ctx.restore();
+        }
+
+        /**
+         * 7.5 繪製超軟萌 2 頭身「可愛白貓藍眼魔法師」（底部守護者）
+         * 狀態機：idle / cast / shock / defeat / ultimate
+         */
+        function drawChibiMage() {
+            const baseX = width / 2;
+            const baseY = height - 88;
+            let cx = baseX;
+            let cy = baseY + Math.sin(animTime * 3.2) * 5;
+            let scale = 1;
+
+            if (mage.state === 'ultimate') {
+                const progress = Math.min(1, mage.stateTimer / 0.9);
+                const lift = Math.sin(progress * Math.PI);
+                cy = baseY - lift * (height * 0.34);
+                scale = 1 + lift * 0.32;
+            } else if (mage.state === 'shock') {
+                cx += Math.sin(animTime * 48) * 3.5;
+            } else if (mage.state === 'defeat') {
+                cy = height - 68;
+            }
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(scale, scale);
+
+            // MP 集滿或大招施放時的夢幻光環與大魔法陣
+            if ((mp >= 100 && isRunning) || mage.state === 'ultimate') {
+                ctx.save();
+                const auraGrad = ctx.createRadialGradient(0, -10, 8, 0, -10, mage.state === 'ultimate' ? 88 : 58);
+                auraGrad.addColorStop(0, 'rgba(254, 240, 138, 0.88)');
+                auraGrad.addColorStop(0.55, 'rgba(125, 211, 252, 0.45)');
+                auraGrad.addColorStop(1, 'rgba(196, 181, 253, 0)');
+                ctx.fillStyle = auraGrad;
+                ctx.beginPath();
+                ctx.arc(0, -10, (mage.state === 'ultimate' ? 88 : 58) + Math.sin(animTime * 10) * 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                if (mage.state === 'ultimate') {
+                    drawMagicCircle(0, -6, 68, animTime * 3.5);
+                }
+            }
+
+            // 1. 背後會隨呼吸自然搖擺的蓬鬆白貓長尾巴
+            const tailSwing = Math.sin(animTime * 3.8) * 8;
+            ctx.save();
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 10;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(14, 18);
+            ctx.bezierCurveTo(34, 18, 38 + tailSwing, -2, 26 + tailSwing * 0.6, -10);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 7.2;
+            ctx.beginPath();
+            ctx.moveTo(14, 18);
+            ctx.bezierCurveTo(34, 18, 38 + tailSwing, -2, 26 + tailSwing * 0.6, -10);
+            ctx.stroke();
+            ctx.restore();
+
+            // 2. 圓滾滾白色小短腳
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 1.5;
+            const footKick = Math.sin(animTime * 4.5) * 1.5;
+            ctx.beginPath();
+            ctx.ellipse(-8, 26 + footKick, 5.8, 4.2, 0, 0, Math.PI * 2);
+            ctx.ellipse(8, 26 - footKick, 5.8, 4.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3. 蓬鬆白貓身體與星夜藍小斗篷
+            const cloakGrad = ctx.createLinearGradient(0, 2, 0, 25);
+            cloakGrad.addColorStop(0, '#1E3A8A');
+            cloakGrad.addColorStop(1, '#3B82F6');
+            ctx.fillStyle = cloakGrad;
+            ctx.beginPath();
+            ctx.moveTo(-14, 2);
+            ctx.lineTo(14, 2);
+            ctx.quadraticCurveTo(24, 16, 22, 24);
+            ctx.quadraticCurveTo(0, 29, -22, 24);
+            ctx.quadraticCurveTo(-24, 16, -14, 2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#FDE68A';
+            ctx.stroke();
+
+            // 斗篷下擺金色小圓點
+            ctx.fillStyle = '#FEF08A';
+            [-14, -7, 0, 7, 14].forEach(dx => {
+                ctx.beginPath();
+                ctx.arc(dx, 24.5, 1.8, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 胸前金色星星胸針
+            drawStarShape(0, 7, 6.2, '#FDE047', 1);
+
+            // 左側白色小短手
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.arc(-16, 12 + Math.sin(animTime * 3.5) * 2, 4.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 4. 一對立體白色尖貓耳（內耳柔粉紅色；shock 時耳朵貼平）
+            const earDroop = mage.state === 'shock' ? 0.55 : 0;
+            [-1, 1].forEach(side => {
+                ctx.save();
+                ctx.translate(side * 13, -24);
+                ctx.rotate(side * (0.28 + earDroop));
+                ctx.fillStyle = '#FFFFFF';
+                ctx.strokeStyle = '#94A3B8';
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(-7, 6);
+                ctx.quadraticCurveTo(0, -14, side * 2, -16);
+                ctx.quadraticCurveTo(9, -6, 7, 6);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // 內耳柔粉紅
+                ctx.fillStyle = '#FBCFE8';
+                ctx.beginPath();
+                ctx.moveTo(-4, 4);
+                ctx.quadraticCurveTo(0, -9, side * 1, -10);
+                ctx.quadraticCurveTo(5, -4, 4, 4);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            });
+
+            // 5. 2 頭身超大純白圓滾滾貓頭（帶淡紫藍柔和陰影）
+            const headGrad = ctx.createRadialGradient(-4, -14, 4, 0, -10, 23);
+            headGrad.addColorStop(0, '#FFFFFF');
+            headGrad.addColorStop(0.8, '#F8FAFC');
+            headGrad.addColorStop(1, '#E0E7FF');
+            ctx.fillStyle = headGrad;
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.ellipse(0, -10, 21.5, 19, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 臉頰兩側柔粉腮紅
+            ctx.fillStyle = 'rgba(244, 114, 182, 0.42)';
+            ctx.beginPath();
+            ctx.ellipse(-12.5, -4, 4.8, 2.8, 0, 0, Math.PI * 2);
+            ctx.ellipse(12.5, -4, 4.8, 2.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 淡淡的白色小鬍鬚
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.lineWidth = 1.2;
+            [-1, 1].forEach(side => {
+                ctx.beginPath();
+                ctx.moveTo(side * 14, -5);
+                ctx.lineTo(side * 24, -7);
+                ctx.moveTo(side * 14, -2);
+                ctx.lineTo(side * 24, -1);
+                ctx.stroke();
+            });
+
+            // 6. 水汪汪大大寶石藍眼睛與表情
+            ctx.lineCap = 'round';
+            if (mage.state === 'defeat') {
+                // 暈倒哭哭 > < ＋頭頂轉圈圈星星
+                ctx.strokeStyle = '#1E3A8A';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.moveTo(-11, -11); ctx.lineTo(-6, -8); ctx.lineTo(-11, -5);
+                ctx.moveTo(11, -11);  ctx.lineTo(6, -8);  ctx.lineTo(11, -5);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(0, 0.5, 3.2, Math.PI * 1.15, Math.PI * 1.85);
+                ctx.stroke();
+                ctx.fillStyle = '#38BDF8';
+                ctx.beginPath();
+                ctx.arc(-9, -1, 2.2, 0, Math.PI * 2);
+                ctx.arc(9, -1, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                for (let i = 0; i < 3; i++) {
+                    const a = animTime * 4 + (i * Math.PI * 2) / 3;
+                    drawStarShape(Math.cos(a) * 18, -50 + Math.sin(a) * 5, 4.2, '#FDE047', 0.95);
+                }
+            } else if (mage.state === 'cast' || mage.state === 'ultimate') {
+                // 開心彎月笑眼 ^ ^ ＋可愛貓嘴 ω
+                ctx.strokeStyle = '#1E3A8A';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.arc(-8.5, -8, 4.2, Math.PI * 1.1, Math.PI * 1.9);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(8.5, -8, 4.2, Math.PI * 1.1, Math.PI * 1.9);
+                ctx.stroke();
+                // 粉紅小三角鼻＋ω
+                ctx.fillStyle = '#F472B6';
+                ctx.beginPath();
+                ctx.moveTo(-2.5, -5.5); ctx.lineTo(2.5, -5.5); ctx.lineTo(0, -3); ctx.closePath();
+                ctx.fill();
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.arc(-2.3, -2, 2.3, 0.1 * Math.PI, 0.9 * Math.PI);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(2.3, -2, 2.3, 0.1 * Math.PI, 0.9 * Math.PI);
+                ctx.stroke();
+                // 周圍冒出的開心小星星
+                drawStarShape(-26, -18, 4, '#7DD3FC', 0.9);
+                drawStarShape(26, -14, 4.5, '#FDE047', 0.95);
+            } else if (mage.state === 'shock') {
+                // 驚嚇圓眼＋冒汗
+                ctx.fillStyle = '#1E3A8A';
+                ctx.beginPath();
+                ctx.arc(-8.5, -8, 3.8, 0, Math.PI * 2);
+                ctx.arc(8.5, -8, 3.8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.arc(-9.3, -9.2, 1.5, 0, Math.PI * 2);
+                ctx.arc(7.7, -9.2, 1.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#1E3A8A';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.arc(0, -1, 2.8, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.fillStyle = '#7DD3FC';
+                ctx.beginPath();
+                ctx.moveTo(16, -18);
+                ctx.quadraticCurveTo(21, -11, 16, -8);
+                ctx.quadraticCurveTo(11, -11, 16, -18);
+                ctx.fill();
+            } else {
+                // idle：寶石藍層次漸層大眼＋雙重白色高光＋粉鼻小貓嘴
+                if (mage.isBlinking) {
+                    ctx.strokeStyle = '#1E3A8A';
+                    ctx.lineWidth = 2.1;
+                    ctx.beginPath();
+                    ctx.moveTo(-12, -8); ctx.lineTo(-5, -8);
+                    ctx.moveTo(5, -8);   ctx.lineTo(12, -8);
+                    ctx.stroke();
+                } else {
+                    [-8.5, 8.5].forEach(ex => {
+                        const eyeGrad = ctx.createLinearGradient(ex, -13, ex, -3);
+                        eyeGrad.addColorStop(0, '#0C4A6E');
+                        eyeGrad.addColorStop(0.55, '#0284C7');
+                        eyeGrad.addColorStop(1, '#7DD3FC');
+                        ctx.fillStyle = eyeGrad;
+                        ctx.beginPath();
+                        ctx.ellipse(ex, -8, 4.7, 5.4, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        // 雙重白色高光
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.beginPath();
+                        ctx.arc(ex - 1.5, -10.2, 2.0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.beginPath();
+                        ctx.arc(ex + 1.5, -6.2, 1.0, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                }
+                // 粉紅小三角貓鼻＋ω
+                ctx.fillStyle = '#F472B6';
+                ctx.beginPath();
+                ctx.moveTo(-2.5, -5.5); ctx.lineTo(2.5, -5.5); ctx.lineTo(0, -3); ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(-2.2, -2, 2.2, 0.1 * Math.PI, 0.9 * Math.PI);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(2.2, -2, 2.2, 0.1 * Math.PI, 0.9 * Math.PI);
+                ctx.stroke();
+            }
+
+            // 7. 歪戴深海藍金色軟萌尖頂魔法帽＋大蝴蝶結＋搖晃金色小星星吊墜
+            ctx.save();
+            ctx.rotate(-0.08);
+            ctx.fillStyle = '#1E3A8A';
+            ctx.strokeStyle = '#FDE68A';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.ellipse(0, -25, 25, 7.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(-16, -26);
+            ctx.quadraticCurveTo(-7, -55, 13, -51);
+            ctx.quadraticCurveTo(18, -41, 15, -26);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // 帽子金色緞帶與大蝴蝶結
+            ctx.strokeStyle = '#FDE047';
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.moveTo(-14, -28);
+            ctx.quadraticCurveTo(0, -25, 14, -28);
+            ctx.stroke();
+            ctx.fillStyle = '#F472B6';
+            ctx.beginPath();
+            ctx.ellipse(-12, -30, 5.2, 3.4, -0.35, 0, Math.PI * 2);
+            ctx.ellipse(-5, -30, 5.2, 3.4, 0.35, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 搖晃金色小星星吊墜
+            const starSwing = Math.sin(animTime * 4) * 2.5;
+            ctx.strokeStyle = '#FDE68A';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(13, -51);
+            ctx.lineTo(16 + starSwing, -39);
+            ctx.stroke();
+            drawStarShape(16 + starSwing, -37, 5.5, '#FDE047', 1);
+            ctx.restore();
+
+            // 8. 發光的金色星星魔杖與右手白色小短手
+            ctx.save();
+            ctx.translate(16, 8);
+            let wandAngle = 0.25 + Math.sin(animTime * 2.8) * 0.08;
+            if (mage.state === 'cast') {
+                wandAngle = mage.targetAngle + Math.PI / 2;
+            } else if (mage.state === 'ultimate') {
+                wandAngle = -0.35 + Math.sin(animTime * 18) * 0.15;
+            }
+            ctx.rotate(wandAngle);
+            ctx.strokeStyle = '#F59E0B';
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(0, 12);
+            ctx.lineTo(0, -24);
+            ctx.stroke();
+            drawStarShape(0, -26, 9, mage.state === 'ultimate' ? '#FFFFFF' : '#FDE047', 1);
+            // 握著法杖的白色小圓手
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.arc(0, 2, 4.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // 9. 角色頭頂 MP 集滿發光可愛氣泡提示（「按空白鍵放大招！」）
+            if (mp >= 100 && isRunning && mage.state !== 'ultimate') {
+                const floatY = -68 + Math.sin(animTime * 6) * 3.5;
+                ctx.save();
+                ctx.fillStyle = 'rgba(255, 251, 235, 0.97)';
+                ctx.strokeStyle = '#F59E0B';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                if (ctx.roundRect) {
+                    ctx.roundRect(-62, floatY - 12, 124, 24, 12);
+                } else {
+                    ctx.rect(-62, floatY - 12, 124, 24);
+                }
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#B45309';
+                ctx.font = '700 12px "Noto Sans TC", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('按空白鍵放大招！', 0, floatY);
+                ctx.restore();
+            }
+
+            ctx.restore();
+        }
+
+        function drawGround() {
+            const groundY = height - 44;
+            ctx.save();
+            const gGrad = ctx.createLinearGradient(0, groundY - 22, 0, height);
+            gGrad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+            gGrad.addColorStop(0.55, 'rgba(240, 248, 255, 0.96)');
+            gGrad.addColorStop(1, 'rgba(255, 244, 224, 0.98)');
+            ctx.fillStyle = gGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, height);
+            for (let x = 0; x <= width + 60; x += 55) {
+                ctx.quadraticCurveTo(x - 27, groundY - 20, x, groundY + 4);
+            }
+            ctx.lineTo(width, height);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            drawMagicCircle(width / 2, height - 38, 34, circleAngle);
+            drawChibiMage();
+
+            // 堆疊在雲海中的已掉落字母
+            landedClouds.forEach(c => {
+                ctx.save();
+                ctx.shadowColor = c.palette.glow;
+                ctx.shadowBlur = 10;
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+                ctx.strokeStyle = c.palette.fill;
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.arc(c.x - 10, c.y, 13, 0, Math.PI * 2);
+                ctx.arc(c.x + 10, c.y, 13, 0, Math.PI * 2);
+                ctx.arc(c.x, c.y - 6, 15, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = c.palette.text;
+                ctx.font = '700 13px "Quicksand", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(c.char, c.x, c.y - 2);
+                ctx.restore();
+            });
+        }
+
+        /**
+         * 8. 主動畫與遊戲邏輯迴圈 (完全閉合、支援乾淨重置)
+         */
+        function loop(timestamp) {
+            const dt = Math.min(0.05, (timestamp - lastTime) / 1000 || 0.016);
+            lastTime = timestamp;
+            animTime += dt;
+
+            circleAngle += dt * (isBreached ? 0.25 : 0.85);
+            circlePulse = Math.max(0, circlePulse - dt * 3.5);
+
+            // 更新白貓藍眼魔法師狀態機與眨眼
+            if (mage.stateTimer > 0) {
+                mage.stateTimer -= dt;
+                if (mage.stateTimer <= 0 && !isBreached) {
+                    mage.state = 'idle';
+                }
+            }
+            if (mage.state === 'idle') {
+                mage.blinkTimer -= dt;
+                if (mage.blinkTimer <= 0) {
+                    mage.isBlinking = !mage.isBlinking;
+                    mage.blinkTimer = mage.isBlinking ? 0.14 : (2.2 + Math.random() * 2.5);
+                }
+            }
+
+            ctx.clearRect(0, 0, width, height);
+
+            // 天空島背景
+            drawCelestiaSky();
+
+            // 多層次立體蓬鬆白雲
+            bgClouds.forEach(c => {
+                c.x += c.spd;
+                if (c.x - 95 > width) c.x = -110;
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.scale(c.s, c.s);
+                ctx.fillStyle = `rgba(255, 255, 255, ${c.alpha})`;
+                ctx.beginPath();
+                ctx.arc(0, 0, 22, 0, Math.PI * 2);
+                ctx.arc(24, -10, 28, 0, Math.PI * 2);
+                ctx.arc(52, 0, 22, 0, Math.PI * 2);
+                ctx.arc(24, 6, 20, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            // 飄動金色光點與蒲公英微粒
+            bgMotes.forEach(m => {
+                m.x += m.vx * dt;
+                m.y += (m.vy + Math.sin(m.phase) * 6) * dt;
+                m.phase += dt * 1.8;
+                if (m.x > width + 16) m.x = -16;
+                if (m.y < -16) m.y = height - 80;
+                if (m.y > height - 60) m.y = 10;
+
+                ctx.save();
+                ctx.translate(m.x, m.y);
+                if (m.kind === 'dandelion') {
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -m.r * 1.5);
+                    ctx.lineTo(0, m.r * 1.5);
+                    ctx.moveTo(-m.r * 1.5, 0);
+                    ctx.lineTo(m.r * 1.5, 0);
+                    ctx.stroke();
+                } else {
+                    const alpha = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(m.phase));
+                    ctx.fillStyle = `rgba(253, 224, 71, ${alpha})`;
+                    ctx.shadowColor = '#fde047';
+                    ctx.shadowBlur = 8;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, m.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            });
+
+            // 遊戲進行中：生成與更新光球
+            if (isRunning) {
+                const baseInterval = selectedMode === 'beginner' ? 1.55 : 0.92;
+                const interval = Math.max(0.36, baseInterval - (level - 1) * 0.08);
+                spawnTimer += dt;
+                if (spawnTimer >= interval) {
+                    spawnTimer = 0;
+                    spawnOrb();
+                }
+
+                const groundLimit = height - 68;
+                for (let i = fallingOrbs.length - 1; i >= 0; i--) {
+                    const orb = fallingOrbs[i];
+                    orb.y += orb.speed * dt;
+                    orb.wobble += dt * 2.4;
+
+                    // 星塵拖尾粒子
+                    orb.trailTimer += dt;
+                    if (orb.trailTimer >= 0.06) {
+                        orb.trailTimer = 0;
+                        particles.push({
+                            x: orb.x + Math.sin(orb.wobble) * 7 + (Math.random() - 0.5) * 14,
+                            y: orb.y - orb.r * 0.5,
+                            vx: (Math.random() - 0.5) * 18,
+                            vy: -14 - Math.random() * 14,
+                            size: 2.5 + Math.random() * 2.5,
+                            color: orb.palette.fill,
+                            life: 0.65,
+                            decay: 1.9,
+                            kind: 'star'
+                        });
+                    }
+
+                    // 掉落到雲海防線
+                    if (orb.y + orb.r >= groundLimit) {
+                        const hitX = orb.x + Math.sin(orb.wobble) * 7;
+                        fallingOrbs.splice(i, 1);
+
+                        landedClouds.push({
+                            char: orb.char,
+                            x: Math.max(26, Math.min(width - 26, hitX)),
+                            y: height - 22 - (landedClouds.length % 2) * 12,
+                            palette: orb.palette
+                        });
+
+                        missed++;
+                        combo = 0;
+                        playMissSound();
+                        mage.state = 'shock';
+                        mage.stateTimer = 0.48;
+
+                        spawnFloatingText(hitX, groundLimit - 24, 'Miss!', '#e11d48');
+                        updateHUD();
+
+                        if (missed >= MAX_MISSED) {
+                            endGame();
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // 繪製雙層漸層流星魔法光束
+            for (let i = beams.length - 1; i >= 0; i--) {
+                const b = beams[i];
+                b.life -= dt * 4.2;
+                if (b.life <= 0) {
+                    beams.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = b.life;
+                ctx.strokeStyle = b.color;
+                ctx.lineWidth = 12 * b.life;
+                ctx.lineCap = 'round';
+                ctx.shadowColor = b.color;
+                ctx.shadowBlur = 22;
+                ctx.beginPath();
+                ctx.moveTo(b.x1, b.y1);
+                ctx.lineTo(b.x2, b.y2);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#fef08a';
+                ctx.lineWidth = 5.5 * b.life;
+                ctx.stroke();
+
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2.4 * b.life;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 繪製魔杖尖端施法星光陣
+            for (let i = wandRings.length - 1; i >= 0; i--) {
+                const wr = wandRings[i];
+                wr.life -= dt * 3.4;
+                wr.r += (wr.maxR - wr.r) * dt * 9;
+                wr.angle += dt * 4;
+                if (wr.life <= 0) {
+                    wandRings.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.translate(wr.x, wr.y);
+                ctx.rotate(wr.angle);
+                ctx.globalAlpha = wr.life;
+                ctx.strokeStyle = wr.color;
+                ctx.lineWidth = 2.2 * wr.life;
+                ctx.beginPath();
+                ctx.arc(0, 0, wr.r, 0, Math.PI * 2);
+                ctx.stroke();
+                drawStarShape(0, 0, wr.r * 0.65, '#fef08a', wr.life * 0.75);
+                ctx.restore();
+            }
+
+            // 繪製閃爍十字星芒 (Starburst)
+            for (let i = starbursts.length - 1; i >= 0; i--) {
+                const sb = starbursts[i];
+                sb.life -= dt * 3.6;
+                if (sb.life <= 0) {
+                    starbursts.splice(i, 1);
+                    continue;
+                }
+                const s = sb.size * (1.2 - sb.life * 0.3);
+                drawStarShape(sb.x, sb.y, s, sb.color, sb.life * 0.85);
+                drawStarShape(sb.x, sb.y, s * 0.55, '#ffffff', sb.life);
+            }
+
+            // 繪製擴散光環
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.life -= dt * 2.2;
+                sw.r += (sw.maxR - sw.r) * dt * 7;
+                if (sw.life <= 0) {
+                    shockwaves.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = sw.life * 0.78;
+                ctx.strokeStyle = sw.color;
+                ctx.lineWidth = 4 * sw.life;
+                ctx.beginPath();
+                ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 繪製掉落光球
+            fallingOrbs.forEach(drawOrb);
+
+            // 繪製雲海、魔法陣與可愛白貓藍眼魔法師
+            drawGround();
+
+            // 繪製星塵與愛心粒子
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.life -= dt * p.decay;
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.vy += 80 * dt;
+                if (p.kind === 'heart') {
+                    drawHeartShape(p.x, p.y, p.size, p.color, p.life);
+                } else {
+                    drawStarShape(p.x, p.y, p.size, p.color, p.life);
+                }
+            }
+
+            // 繪製 Combo 連擊讚美飄字
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                const ft = floatingTexts[i];
+                ft.life -= dt * 1.15;
+                ft.y += ft.vy * dt;
+                if (ft.life <= 0) {
+                    floatingTexts.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = ft.life;
+                ctx.font = '700 18px "Quicksand", "Noto Sans TC", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+                ctx.strokeText(ft.text, ft.x, ft.y);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+            }
+
+            rafId = requestAnimationFrame(loop);
+        }
+
+        /**
+         * 9. 遊戲開始、升級、大招與結束演出
+         */
+        function clearBreachEffects() {
+            isBreached = false;
+            dangerFlash.classList.add('hidden');
+            gameWrapper.classList.remove('breached-frame');
+        }
+
+        function startGame() {
+            ensureAudio();
+            clearBreachEffects();
+            isRunning = true;
+            score = 0;
+            destroyedCount = 0;
+            level = 1;
+            combo = 0;
+            maxCombo = 0;
+            missed = 0;
+            mp = 0;
+            spawnTimer = 0.25;
+
+            mage.state = 'idle';
+            mage.stateTimer = 0;
+
+            fallingOrbs = [];
+            landedClouds = [];
+            beams = [];
+            particles = [];
+            shockwaves = [];
+            starbursts = [];
+            wandRings = [];
+            floatingTexts = [];
+
+            ultimateFlash.classList.add('hidden');
+            startOverlay.classList.add('hidden');
+            gameoverOverlay.classList.add('hidden');
+            updateHUD();
+
+            // 乾淨重置動畫迴圈，避免疊加速度
+            if (rafId !== null) cancelAnimationFrame(rafId);
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(loop);
+        }
+
+        function returnToModeSelect() {
+            clearBreachEffects();
+            isRunning = false;
+            mp = 0;
+            mage.state = 'idle';
+            mage.stateTimer = 0;
+            ultimateFlash.classList.add('hidden');
+            fallingOrbs = [];
+            landedClouds = [];
+            beams = [];
+            particles = [];
+            shockwaves = [];
+            starbursts = [];
+            wandRings = [];
+            floatingTexts = [];
+            gameoverOverlay.classList.add('hidden');
+            startOverlay.classList.remove('hidden');
+            updateHUD();
+        }
+
+        function triggerLevelUpBanner() {
+            levelupBanner.textContent = `✨ 升級！Lv.${level} ${getModeLabel()} ✨`;
+            levelupBanner.classList.remove('hidden');
+            clearTimeout(levelupBanner._timer);
+            levelupBanner._timer = setTimeout(() => levelupBanner.classList.add('hidden'), 1500);
+        }
+
+        // 空白鍵（Space）彩虹星光清場大招
+        function triggerUltimate() {
+            if (!isRunning || mp < 100) return;
+
+            mp = 0;
+            mage.state = 'ultimate';
+            mage.stateTimer = 0.9;
+            circlePulse = 1.6;
+            playUltimateSound();
+
+            ultimateFlash.classList.remove('hidden');
+            setTimeout(() => ultimateFlash.classList.add('hidden'), 320);
+
+            const rainbow = ['#f9a8d4', '#fcd34d', '#6ee7b7', '#7dd3fc', '#c4b5fd'];
+            rainbow.forEach((col, i) => {
+                shockwaves.push({
+                    x: width / 2,
+                    y: height / 2,
+                    r: 18 + i * 16,
+                    maxR: Math.max(width, height) * 0.85,
+                    color: col,
+                    life: 1
+                });
+            });
+
+            // 清除畫面上所有掉落中的字母並加分
+            const cleared = fallingOrbs.length;
+            fallingOrbs.forEach(orb => {
+                const tx = orb.x + Math.sin(orb.wobble) * 7;
+                spawnMagicBurst(tx, orb.y, orb.palette);
+            });
+            fallingOrbs = [];
+
+            if (cleared > 0) {
+                score += cleared;
+                destroyedCount += cleared;
+                combo += cleared;
+                if (combo > maxCombo) maxCombo = combo;
+            }
+
+            // 救場：清除底部最多 2 個已掉落的字母
+            const rescued = Math.min(2, missed);
+            if (rescued > 0) {
+                missed = Math.max(0, missed - rescued);
+                landedClouds.splice(-rescued, rescued);
+            }
+
+            spawnFloatingText(
+                width / 2,
+                height * 0.36,
+                rescued > 0 ? `🌟 星光清場！+${cleared} 救場 -${rescued}` : `🌟 星光清場！+${cleared}`,
+                '#b45309'
+            );
+
+            const newLevel = Math.floor(score / 5) + 1;
+            if (newLevel > level) {
+                level = newLevel;
+                triggerLevelUpBanner();
+            }
+
+            gameWrapper.classList.remove('shake');
+            void gameWrapper.offsetWidth;
+            gameWrapper.classList.add('shake');
+
+            updateHUD();
+        }
+
+        function endGame() {
+            isRunning = false;
+            isBreached = true;
+            mage.state = 'defeat';
+            mage.stateTimer = 0;
+
+            playBreachSound();
+            dangerFlash.classList.remove('hidden');
+            gameWrapper.classList.add('breached-frame');
+            gameWrapper.classList.remove('shake');
+            void gameWrapper.offsetWidth;
+            gameWrapper.classList.add('shake');
+
+            const prevBest = getBestScore();
+            let isNewBest = false;
+            if (score > prevBest) {
+                setBestScore(score);
+                isNewBest = true;
+            }
+
+            document.getElementById('end-score').textContent = score;
+            document.getElementById('end-destroyed').textContent = destroyedCount;
+            document.getElementById('end-max-combo').textContent = maxCombo;
+            document.getElementById('end-missed').textContent = missed;
+            document.getElementById('new-best-tag').classList.toggle('hidden', !isNewBest);
+
+            // 短暫演出後跳出結算彈窗
+            setTimeout(() => {
+                if (isBreached) {
+                    gameoverOverlay.classList.remove('hidden');
+                }
+            }, 380);
+            updateHUD();
+        }
+
+        /**
+         * 10. 全域鍵盤輸入偵測 (不分大小寫 A-Z + Space 大招)
+         */
+        window.addEventListener('keydown', (e) => {
+            if (!isRunning) return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+            // 空白鍵施放大招（阻止頁面捲動）
+            if (e.key === ' ') {
+                e.preventDefault();
+                if (mp >= 100) triggerUltimate();
+                return;
+            }
+
+            if (e.key.length !== 1) return;
+            const pressed = e.key.toUpperCase();
+            if (!ALPHABET.includes(pressed)) return;
+
+            // 若有重複字母，優先擊中最接近底部 (y 最大) 的那一個
+            let bestIdx = -1;
+            let maxY = -Infinity;
+            fallingOrbs.forEach((orb, idx) => {
+                if (orb.char === pressed && orb.y > maxY) {
+                    maxY = orb.y;
+                    bestIdx = idx;
+                }
+            });
+
+            if (bestIdx !== -1) {
+                const target = fallingOrbs.splice(bestIdx, 1)[0];
+                const tx = target.x + Math.sin(target.wobble) * 7;
+                const ty = target.y;
+
+                const wandX = width / 2 + 16;
+                const wandY = height - 92;
+
+                circlePulse = 1;
+                spawnWandCastEffect(wandX, wandY, target.palette.fill);
+
+                beams.push({
+                    x1: wandX,
+                    y1: wandY,
+                    x2: tx,
+                    y2: ty,
+                    color: target.palette.fill,
+                    life: 1
+                });
+
+                // 在光束路徑上撒下彩色星塵拖尾
+                for (let k = 1; k <= 5; k++) {
+                    const t = k / 6;
+                    particles.push({
+                        x: wandX + (tx - wandX) * t + (Math.random() - 0.5) * 10,
+                        y: wandY + (ty - wandY) * t + (Math.random() - 0.5) * 10,
+                        vx: (Math.random() - 0.5) * 40,
+                        vy: (Math.random() - 0.5) * 40 - 15,
+                        size: 3.5 + Math.random() * 3,
+                        color: k % 2 === 0 ? '#ffffff' : target.palette.fill,
+                        life: 0.85,
+                        decay: 2.0,
+                        kind: 'star'
+                    });
+                }
+
+                // 角色朝目標揮杖施法
+                mage.state = 'cast';
+                mage.stateTimer = 0.28;
+                mage.targetAngle = Math.atan2(ty - (height - 86), tx - width / 2);
+
+                spawnMagicBurst(tx, ty, target.palette);
+                playMagicHitSound(combo);
+
+                score++;
+                destroyedCount++;
+                combo++;
+                if (combo > maxCombo) maxCombo = combo;
+
+                // 每次打對 +10% MP
+                if (mp < 100) {
+                    mp = Math.min(100, mp + 10);
+                    if (mp === 100) {
+                        spawnFloatingText(width / 2, height - 165, '按空白鍵放大招！', '#b45309');
+                    }
+                }
+
+                // Combo 連擊讚美飄字
+                if (combo >= 3) {
+                    const word = COMBO_WORDS[Math.floor((combo - 3) / 2) % COMBO_WORDS.length];
+                    spawnFloatingText(tx, ty - 26, `${word} x${combo}`, target.palette.text);
+                }
+
+                // 每 5 分升一級
+                const newLevel = Math.floor(score / 5) + 1;
+                if (newLevel > level) {
+                    level = newLevel;
+                    playLevelUpSound();
+                    triggerLevelUpBanner();
+                }
+
+                updateHUD();
+            } else {
+                // 打錯按鍵：微震動、提示音與白貓耳尖小火花回饋（不扣命）
+                combo = 0;
+                playWrongKeySound();
+                spawnEarSpark(width / 2 - 14, height - 118);
+                spawnEarSpark(width / 2 + 14, height - 118);
+                gameWrapper.classList.remove('shake');
+                void gameWrapper.offsetWidth;
+                gameWrapper.classList.add('shake');
+                updateHUD();
+            }
+        });
+
+        /**
+         * 11. 按鈕事件綁定 (點擊後 blur() 避免吃掉鍵盤焦點)
+         */
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                selectedMode = this.dataset.mode;
+                document.querySelectorAll('.mode-btn').forEach(b => {
+                    const active = b.dataset.mode === selectedMode;
+                    b.classList.toggle('mode-active', active);
+                    b.classList.toggle('bg-white/80', !active);
+                    b.classList.toggle('text-slate-700', !active);
+                });
+                this.blur();
+            });
+        });
+
+        document.getElementById('start-btn').addEventListener('click', function () {
+            this.blur();
+            startGame();
+        });
+
+        document.getElementById('restart-top-btn').addEventListener('click', function () {
+            this.blur();
+            startGame();
+        });
+
+        document.getElementById('replay-btn').addEventListener('click', function () {
+            this.blur();
+            startGame();
+        });
+
+        document.getElementById('switch-mode-btn').addEventListener('click', function () {
+            this.blur();
+            returnToModeSelect();
+        });
+
+        document.getElementById('sound-toggle').addEventListener('click', function () {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔔' : '🔕';
+            document.getElementById('sound-label').textContent = soundEnabled ? '音效：開' : '音效：關';
+            this.blur();
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            updateHUD();
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(loop);
+        });
+    </script>
+</body>
+</html>
